@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Resume | ณัฐธิชา แอ่งกลาง</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font Prompt -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        * {
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fff5f8;
+            color: #59434d;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: linear-gradient(160deg, #e9a3bd, #d77b9e);
+            min-height: 100vh;
+            position: sticky;
+            top: 0;
+            padding: 35px 25px;
+            color: white;
+            box-shadow: 5px 0 25px rgba(180, 85, 125, 0.12);
+        }
+
+        /* PROFILE */
+        .profile-img {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 20px rgba(120, 50, 80, 0.18);
+        }
+
+        .profile-name {
+            font-weight: 600;
+            font-size: 21px;
+            color: white;
+        }
+
+        .profile-subtitle {
+            color: #fff5f8;
+            font-size: 14px;
+        }
+
+        /* PERSONAL INFO */
+        .personal-info {
+            background: rgba(255,255,255,0.18);
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .personal-info h6 {
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: white;
+        }
+
+        .personal-info p {
+            background: #fff5f8;
+            color: #82445f;
+            padding: 11px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            margin-bottom: 10px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .personal-info p i {
+            color: #d16b94;
+            margin-right: 7px;
+        }
+
+        /* NAVIGATION */
+        .sidebar .nav-link {
+            color: white;
+            padding: 13px 16px;
+            border-radius: 12px;
+            margin-bottom: 9px;
+            font-size: 14px;
+            font-weight: 500;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .sidebar .nav-link:hover {
+            background: #fff5f8;
+            color: #c45d85;
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(120,50,80,0.12);
+        }
+
+        .sidebar .nav-link i {
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .sidebar hr {
+            opacity: 0.35;
+            margin: 22px 0;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            padding: 45px;
+        }
+
+        .resume-card {
+            background: white;
+            padding: 32px;
+            border-radius: 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 25px rgba(200, 120, 150, 0.09);
+            border: 1px solid #ffe3ec;
+            transition: 0.3s;
+        }
+
+        .resume-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(200, 120, 150, 0.15);
+        }
+
+        .section-title {
+            color: #d16b94;
+            font-weight: 600;
+            border-bottom: 2px solid #fce0e9;
+            padding-bottom: 14px;
+            margin-bottom: 25px;
+        }
+
+        .highlight {
+            color: #d16b94;
+            font-weight: 600;
+        }
+
+        /* WELCOME */
+        .welcome {
+            background: linear-gradient(120deg, #fce1eb, #fff0f5);
+            border: none;
+            padding: 40px;
+        }
+
+        .welcome-label {
+            background: #d9789e;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+
+        .pink-btn {
+            background: #d9789e;
+            color: white;
+            border: none;
+            padding: 11px 25px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .pink-btn:hover {
+            background: #c45d85;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* TIMELINE */
+        .timeline {
+            border-left: 3px solid #f3b4ca;
+            padding-left: 22px;
+            margin-left: 8px;
+        }
+
+        .timeline-item {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #dc83a5;
+            border: 3px solid #fce5ed;
+        }
+
+        /* SKILLS */
+        .skill-badge {
+            background: #fff0f5;
+            color: #c45d85;
+            border: 1px solid #f8d3e1;
+            padding: 10px 17px;
+            border-radius: 25px;
+            display: inline-block;
+            margin: 5px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .skill-badge:hover {
+            background: #d9789e;
+            color: white;
+        }
+
+        /* SOCIAL */
+        .social-icons a {
+            color: white;
+            font-size: 22px;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #fff0f5;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            color: #bd8198;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 991px) {
+            .sidebar {
+                position: relative;
+                min-height: auto;
+            }
+
+            .main-content {
+                padding: 20px 14px;
+            }
+
+            .resume-card {
+                padding: 23px;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- LEFT SIDEBAR -->
+        <nav class="col-lg-3 sidebar text-center">
+
+            <!-- PROFILE IMAGE -->
+            <img src="cat.png"
+                 class="profile-img mb-3" alt="Profile">
+
+            <h4 class="profile-name">
+                ณัฐธิชา แอ่งกลาง
+            </h4>
+
+            <p class="profile-subtitle">
+                Student Portfolio ♡
+            </p>
+
+            <hr class="border-light">
+
+            <!-- PERSONAL INFO -->
+            <div class="personal-info text-start mt-4">
+
+                <h6>
+                    <i class="bi bi-person-hearts"></i>
+                    PERSONAL INFO
+                </h6>
+
+                <p>
+                    <i class="bi bi-person-fill"></i>
+                    นางสาว ณัฐธิชา แอ่งกลาง
+                </p>
+
+                <p>
+                    <i class="bi bi-mortarboard-fill"></i>
+                    ระบบสารสนเทศและนวัตกรรมธุรกิจดิจิทัล
+                </p>
+
+                <p>
+                    <i class="bi bi-geo-alt-fill"></i>
+                    จังหวัดนครราชสีมา
+                </p>
+
+            </div>
+
+            <hr class="border-light">
+
+            <!-- NAVIGATION -->
+            <div class="text-start mt-4">
+
+                <h6 class="fw-semibold mb-3">
+                    <i class="bi bi-list"></i>
+                    NAVIGATION
+                </h6>
+
+                <ul class="nav flex-column">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">
+                            <i class="bi bi-house-heart"></i>
+                            About Me
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#education">
+                            <i class="bi bi-mortarboard"></i>
+                            Education
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">
+                            <i class="bi bi-stars"></i>
+                            Skills
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience">
+                            <i class="bi bi-briefcase"></i>
+                            Experience
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <hr class="border-light">
+
+            <!-- SOCIAL -->
+            <div class="social-icons">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-line"></i></a>
+            </div>
+
+            <p class="mt-3 small">
+                Thank you for visiting ♡
+            </p>
+
+        </nav>
+
+
+        <!-- RIGHT CONTENT -->
+        <main class="col-lg-9 main-content">
+
+            <!-- ABOUT ME -->
+            <section id="about" class="resume-card welcome">
+
+                <span class="welcome-label">
+                    WELCOME TO MY RESUME ♡
+                </span>
+
+                <h2 class="fw-bold mt-4">
+                    Hello, I'm
+                    <span class="highlight">ณัฐธิชา</span>
+                </h2>
+
+                <h5 class="mb-3" style="color:#b87591;">
+                    Digital Business & Information Systems Student
+                </h5>
+
+                <p class="text-secondary lh-lg">
+                    สวัสดีค่ะ ดิฉัน นางสาว ณัฐธิชา แอ่งกลาง
+                    นักศึกษาสาขาระบบสารสนเทศและนวัตกรรมธุรกิจดิจิทัล
+                    มีความสนใจด้านเทคโนโลยี การออกแบบ และนวัตกรรม
+                    พร้อมเปิดรับประสบการณ์ใหม่ ๆ เพื่อพัฒนาความรู้
+                    ความสามารถ และทักษะของตนเองอยู่เสมอ
+                </p>
+
+                <a href="#education" class="btn pink-btn mt-2">
+                    Explore More
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </section>
+
+
+            <!-- EDUCATION -->
+            <section id="education" class="resume-card">
+
+                <h4 class="section-title">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    Education
+                </h4>
+
+                <div class="timeline">
+
+                    <div class="timeline-item">
+
+                        <h5 class="highlight">
+                            ระดับปริญญาตรี
+                        </h5>
+
+                        <p class="fw-semibold mb-1">
+                            มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน
+                        </p>
+
+                        <p class="text-secondary mb-1">
+                            สาขาระบบสารสนเทศและนวัตกรรมธุรกิจดิจิทัล
+                        </p>
+
+                        <small class="text-secondary">
+                            กำลังศึกษา
+                        </small>
+
+                    </div>
+
+                    <div class="timeline-item">
+
+                        <h5 class="highlight">
+                            ระดับมัธยมศึกษา
+                        </h5>
+
+                        <p class="fw-semibold mb-1">
+                            ชื่อสถานศึกษา
+                        </p>
+
+                        <p class="text-secondary">
+                            กรุณาเพิ่มข้อมูลสถานศึกษา
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SKILLS -->
+            <section id="skills" class="resume-card">
+
+                <h4 class="section-title">
+                    <i class="bi bi-stars"></i>
+                    My Skills
+                </h4>
+
+                <h6 class="fw-semibold mb-3">
+                    Personal Skills
+                </h6>
+
+                <span class="skill-badge">Creativity</span>
+                <span class="skill-badge">Communication</span>
+                <span class="skill-badge">Teamwork</span>
+                <span class="skill-badge">Problem Solving</span>
+                <span class="skill-badge">Time Management</span>
+
+                <h6 class="fw-semibold mt-4 mb-3">
+                    Computer Skills
+                </h6>
+
+                <span class="skill-badge">Microsoft Word</span>
+                <span class="skill-badge">PowerPoint</span>
+                <span class="skill-badge">Excel</span>
+                <span class="skill-badge">Canva</span>
+                <span class="skill-badge">HTML & CSS</span>
+
+            </section>
+
+
+            <!-- EXPERIENCE -->
+            <section id="experience" class="resume-card">
+
+                <h4 class="section-title">
+                    <i class="bi bi-briefcase-fill"></i>
+                    Experience
+                </h4>
+
+                <div class="timeline">
+
+                    <div class="timeline-item">
+
+                        <h5 class="highlight">
+                            University Projects
+                        </h5>
+
+                        <p class="text-secondary lh-lg">
+                            มีประสบการณ์ในการทำงานกลุ่ม
+                            การจัดทำรายงานและโครงงานในรายวิชา
+                            รวมถึงการนำเสนอผลงานหน้าชั้นเรียน
+                        </p>
+
+                    </div>
+
+                    <div class="timeline-item">
+
+                        <h5 class="highlight">
+                            Learning & Development
+                        </h5>
+
+                        <p class="text-secondary lh-lg">
+                            เรียนรู้การใช้เทคโนโลยีและเครื่องมือดิจิทัล
+                            เพื่อพัฒนาความรู้และนำไปประยุกต์ใช้
+                            ในการเรียนและการทำงาน
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="text-center py-4">
+
+                <p class="mb-1">
+                    Made with ♡ by ณัฐธิชา แอ่งกลาง
+                </p>
+
+                <small>
+                    © 2026 My Resume | All Rights Reserved
+                </small>
+
+            </footer>
+
+        </main>
+
+    </div>
+</div>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
